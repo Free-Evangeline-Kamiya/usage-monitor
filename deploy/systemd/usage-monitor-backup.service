@@ -1,0 +1,9 @@
+[Unit]
+Description=Encrypt Usage Monitor SQLite snapshot
+RequiresMountsFor=/var/lib/usage-monitor/backups
+
+[Service]
+Type=oneshot
+User=usage-monitor
+WorkingDirectory=/var/lib/usage-monitor
+ExecStart=/opt/usage-monitor/deploy/backup/backup-sqlite.sh usage.db /etc/usage-monitor/secrets/backup.key backups

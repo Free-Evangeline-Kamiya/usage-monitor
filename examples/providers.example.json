@@ -1,0 +1,31 @@
+[
+  {
+    "id": "demo-rest", "provider": "rest_generic", "interval_seconds": 600,
+    "url": "https://wallet.example.com/usage",
+    "auth_header": "Authorization", "auth_prefix": "Bearer ", "secret_ref": "DEMO_WALLET_KEY",
+    "metrics": [
+      {"id": "wallet", "label": "残高", "kind": "balance", "unit": "USD", "path": "data.cents", "scale": "0.01"}
+    ]
+  },
+  {
+    "id": "demo-gemini", "provider": "gemini_api", "interval_seconds": 3600,
+    "metrics": [{"id": "month", "label": "今月の予算残額", "kind": "budget", "value": "15", "unit": "USD"}]
+  },
+  {
+    "id": "demo-xai", "provider": "xai_api", "interval_seconds": 900,
+    "url": "https://xai.example.com/usage", "secret_ref": "DEMO_XAI_KEY",
+    "balance_path": "data.balance", "cost_path": "data.cost"
+  },
+  {
+    "id": "demo-muse", "provider": "muse_api", "interval_seconds": 900,
+    "url": "https://muse.example.com/credits", "secret_ref": "DEMO_MUSE_KEY",
+    "credits_path": "data.credits"
+  },
+  {
+    "id": "demo-plan", "provider": "manual", "interval_seconds": 86400,
+    "metrics": [
+      {"id": "fee", "label": "月額", "kind": "cost", "unit": "USD", "value": "20"},
+      {"id": "weekly", "label": "週間枠", "kind": "quota", "unit": "%", "value": null}
+    ]
+  }
+]

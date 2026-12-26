@@ -1,0 +1,12 @@
+[Unit]
+Description=Usage Monitor pull collection
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=usage-monitor
+WorkingDirectory=/opt/usage-monitor
+Environment=PYTHONPATH=/opt/usage-monitor/src
+EnvironmentFile=-/etc/usage-monitor/env
+ExecStart=/usr/bin/python3 -m usage_monitor.collect --db /var/lib/usage-monitor/usage.db --config /etc/usage-monitor/providers.json --state /var/lib/usage-monitor/collector-state.json --secrets-dir /etc/usage-monitor/secrets

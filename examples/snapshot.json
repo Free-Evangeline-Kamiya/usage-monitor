@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "accounts": [
+    {
+      "id": "demo-plan",
+      "name": "デモ契約",
+      "metrics": [
+        {"id": "short", "label": "5時間枠", "kind": "quota", "value": "82", "unit": "%", "observed_at": "2026-12-01T10:00:00Z", "resets_at": "2026-12-01T12:00:00Z"},
+        {"id": "weekly", "label": "週間枠", "kind": "quota", "value": "53", "unit": "%", "observed_at": "2026-12-01T10:00:00Z"}
+      ]
+    },
+    {
+      "id": "demo-api",
+      "name": "デモAPI",
+      "metrics": [
+        {"id": "wallet", "label": "実残高", "kind": "balance", "value": "12.80", "unit": "USD", "observed_at": "2026-12-01T09:45:00Z"},
+        {"id": "month", "label": "今月の予算残額", "kind": "budget", "value": null, "unit": "USD", "observed_at": null}
+      ]
+    }
+  ]
+}

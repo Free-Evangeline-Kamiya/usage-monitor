@@ -1,0 +1,35 @@
+# ローカル設定・認証情報
+.env
+.env.*
+!.env.example
+/secrets/
+/config/local.*
+*.pem
+*.key
+*.p8
+*.p12
+
+# 実行データ
+/data/
+/backups/
+*.db
+*.db-*
+*.sqlite*
+*.log
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Apple
+.DS_Store
+DerivedData/
+xcuserdata/
+.build/
+.swiftpm/
+
+# Cloudflare CLI
+.cloudflare/
